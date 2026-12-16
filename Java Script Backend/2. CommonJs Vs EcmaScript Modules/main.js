@@ -1,28 +1,40 @@
-// const { createServer } = require('node:http');
+
 // const fs = require("fs");
-// require use to import libray to ues ther functions(library must be conmmon js type)
+// 1. require use to import libray to ues ther functions(library must be conmmon js type) . 
+// 2. synchronously import module code.
+// 3. package type must be commanjs 
 
 // import http from "http";
-// // import http from "http"; use to import libray to ues ther functions(library must be module type)
+// 1. import http from "http"; use to import libray to ues ther functions(library must be module type) .
+// 2. asynchronously import module code.
+// 3. package type must be module
 
-// const hostname = '127.0.0.1';
-// const port = 4000;
 
-// const server = http.createServer((req, res) => {
-//   res.statusCode = 200;
-//   res.setHeader('Content-Type', 'text/html');
-//   res.end('<h1>Hello World</h1>');
+// importing code as module
+
+// import {a ,b ,c} from "./mymodule.js" // improting named export value
+
+// console.log(a,b,c);
+
+// import name from "./mymodule.js" // improting default export value
+// console.log(name);
+
+
+// importing code as commonjs
+
+const t = require("./mymodule2.js")
+
+
+
+// import and module is new standerd try to use it 
+// commmonjs gives by default functionality of require ,module and more
+
+// (function(exports, require, module,__filename, __dirname) {
+    
+// Module code actually lives here
+console.log(t, __filename , __dirname);
+
 // });
 
-// server.listen(port, hostname, () => {
-//   console.log(`Server running at http://${hostname}:${port}/`);
-// }); 
 
-
-import {a ,b ,c} from "./mymodule.js"
-
-console.log(a,b,c);
-
-import name from "./mymodule.js"
-console.log(name);
 
