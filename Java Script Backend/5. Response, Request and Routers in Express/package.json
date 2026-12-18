@@ -1,0 +1,15 @@
+{
+  "name": "5. Response, Request and Routers in Express",
+  "version": "1.0.0",
+  "description": "none",
+  "license": "ISC",
+  "author": "jaimin",
+  "type": "commonjs",
+  "main": "/",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}
