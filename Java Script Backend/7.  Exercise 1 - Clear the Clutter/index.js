@@ -1,16 +1,17 @@
 
 import e from "express";
 import express from "express";
+import path from "path";
 const app = express()
 const port = 3000
 
 import fs from "fs/promises";
 
-import path from "path";
+
 
 app.use(express.static("public"))
 
-let files
+let files = [];
 try {
     files = await fs.readdir("./public/clutter");
 
@@ -32,17 +33,12 @@ async function hasSubfolder(parentDir, folderName) {
 
 for (const file of files) {
 
-
-    console.log(file.split(".")[1]);
-    console.log(await hasSubfolder(`./public/clear/`, `${file.split(".")[1]}`));
-
-    if (! await hasSubfolder(`./public/clear/`, `${file.split(".")[1]}`)) {
-        await fs.mkdir(`./public/clear/${file.split(".")[1]}`)
+    if (! await hasSubfolder(`./public/clear/`, `${path.extname(file)}`)) {
+        await fs.mkdir(`./public/clear/${path.extname(file)}`)
     }
 
-    await fs.copyFile(`./public/clutter/${file}`, `./public/clear/${file.split(".")[1]}/${file}`, fs.constants.COPYFILE_EXCL)
+    await fs.copyFile(`./public/clutter/${file}`, `./public/clear/${path.extname(file)}/${file}`, fs.constants.COPYFILE_EXCL)
 }
-
 
 
 app.get('/', (req, res) => {
