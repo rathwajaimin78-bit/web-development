@@ -1,3 +1,7 @@
+// make two folder 1 clutter and 2 clear in same folder 
+// and copy or move clutterd files on clutter folder
+// then run this script 
+
 
 import e from "express";
 import express from "express";
