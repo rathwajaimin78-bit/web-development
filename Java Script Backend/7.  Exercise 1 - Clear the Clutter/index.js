@@ -1,9 +1,9 @@
-// make two folder 1 clutter and 2 clear in same folder 
+// make two in pubilc  folder 1 clutter and 2 clear in same folder 
 // and copy or move clutterd files on clutter folder
 // then run this script 
 
 
-import e from "express";
+
 import express from "express";
 import path from "path";
 const app = express()
@@ -16,6 +16,7 @@ import fs from "fs/promises";
 app.use(express.static("public"))
 
 let files = [];
+
 try {
     files = await fs.readdir("./public/clutter");
 
@@ -41,7 +42,8 @@ for (const file of files) {
         await fs.mkdir(`./public/clear/${path.extname(file)}`)
     }
 
-    await fs.copyFile(`./public/clutter/${file}`, `./public/clear/${path.extname(file)}/${file}`, fs.constants.COPYFILE_EXCL)
+
+    await fs.rename(`./public/clutter/${file}`, `./public/clear/${path.extname(file)}/${file}`)
 }
 
 
